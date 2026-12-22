@@ -22,14 +22,16 @@ jobs:
         run: |
           set -e
           B=https://casa-higuera-cuentas.firebaseapp.com
+          for f in auth/handler auth/handler.js auth/experiments.js auth/iframe auth/iframe.js firebase/init.json; do echo "$f $(curl -s -o /dev/null -w '%{http_code}' $B/__/$f)"; done
+          B=https://casa-higuera-cuentas.firebaseapp.com
           mkdir -p site/__/auth site/__/firebase
           cp index.html site/
           curl -fsSL $B/__/auth/handler -o site/__/auth/handler.html
           curl -fsSL $B/__/auth/handler.js -o site/__/auth/handler.js
-          curl -fsSL $B/__/auth/experiments.js -o site/__/auth/experiments.js
+          curl -fsSL $B/__/auth/experiments.js -o site/__/auth/experiments.js || echo 'sin experiments.js'
           curl -fsSL $B/__/auth/iframe -o site/__/auth/iframe.html
           curl -fsSL $B/__/auth/iframe.js -o site/__/auth/iframe.js
-          curl -fsSL $B/__/firebase/init.json -o site/__/firebase/init.json
+          curl -fsSL $B/__/firebase/init.json -o site/__/firebase/init.json || echo 'sin init.json'
           touch site/.nojekyll
           ls -laR site
       - uses: actions/configure-pages@v5
